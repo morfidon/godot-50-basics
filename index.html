@@ -1,30 +1,209 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Godot 50 Basics: all the code</title>
+<title>Godot 50 Basics: the free pocket guide (PDF)</title>
+<meta name="description" content="64 printable pages for Godot 4 beginners: every basic from the film, with pictures, whole scripts you can copy and a QR code to each chapter.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Godot 50 Basics: the free pocket guide (PDF)">
+<meta property="og:description" content="64 printable pages for Godot 4 beginners: every basic from the film, with pictures, whole scripts you can copy and a QR code to each chapter.">
+<meta property="og:url" content="https://morfidon.github.io/godot-50-basics/">
+<meta property="og:image" content="https://morfidon.github.io/godot-50-basics/assets/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="assets/favicon.png">
 <style>
-:root { --ink: #16213f; --ink2: #4a5578; --paper: #f6f7fb; --line: #e0e5f1; }
+@font-face { font-family: "Lucky"; src: url("assets/fonts/LuckiestGuy-Regular.ttf") format("truetype"); font-display: swap; }
+:root { --ink: #16213f; --ink2: #4a5578; --paper: #f6f7fb; --line: #e0e5f1; --navy: #0b1230; --gold: #ffb52e; }
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.5 system-ui, "Segoe UI", sans-serif; }
-header { background: #0b1230; color: #fff; padding: 28px 16px; }
-header div, main { max-width: 860px; margin: 0 auto; }
-header h1 { margin: 0 0 6px; font-size: 28px; } header p { margin: 0; color: #cdd7ff; } header a { color: #ffd25e; }
-main { padding: 8px 16px 48px; }
-section { background: #fff; border: 1px solid var(--line); border-left: 6px solid var(--c); border-radius: 12px; padding: 14px 16px; margin: 18px 0; }
-h2 { margin: 0 0 6px; font-size: 20px; display: flex; gap: 10px; align-items: center; }
-h2 b { background: var(--c); color: #fff; border-radius: 7px; min-width: 34px; text-align: center; padding: 2px 6px; font-size: 16px; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.55 system-ui, "Segoe UI", Roboto, sans-serif; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; position: relative; }
+.hero { position: relative; overflow: hidden; color: #fff;
+  background: radial-gradient(900px 520px at 85% 0%, rgba(92,112,255,.38), transparent 62%),
+              radial-gradient(700px 520px at 5% 100%, rgba(176,72,255,.26), transparent 62%), linear-gradient(#0b1230, #151b48); }
+.hero::before { content: ""; position: absolute; inset: 0; opacity: .5;
+  background-image: linear-gradient(rgba(120,140,255,.16) 1px, transparent 1px), linear-gradient(90deg, rgba(120,140,255,.16) 1px, transparent 1px);
+  background-size: 30px 30px; -webkit-mask-image: linear-gradient(transparent, #000 35%, #000 65%, transparent); mask-image: linear-gradient(transparent, #000 35%, #000 65%, transparent); }
+.hero .wrap { display: grid; grid-template-columns: 300px 1fr; gap: 52px; align-items: center; padding-top: 56px; padding-bottom: 64px; }
+.cover { display: block; width: 100%; height: auto; border-radius: 10px; transform: rotate(-2.5deg);
+  box-shadow: 0 30px 60px rgba(0,0,0,.5), 0 0 0 1px rgba(255,255,255,.1); }
+.eyebrow { margin: 0 0 14px; font: 800 13px/1 system-ui, sans-serif; letter-spacing: .18em; text-transform: uppercase; color: var(--gold); }
+h1 { margin: 0 0 16px; font: 400 68px/.95 "Lucky", Impact, sans-serif; letter-spacing: .01em; color: #ffc548; }
+.lead { margin: 0 0 26px; max-width: 34em; font-size: 19px; color: #dfe6ff; }
+.lead a { color: #fff; }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn { display: inline-block; padding: 14px 22px; border-radius: 12px; font-weight: 800; font-size: 17px; text-decoration: none; }
+.btn.primary { background: var(--gold); color: #1b1036; box-shadow: 0 10px 24px rgba(255,181,46,.35); }
+.btn.primary:hover { background: #ffc65a; }
+.btn.ghost { color: #fff; border: 2px solid rgba(255,255,255,.35); }
+.btn.ghost:hover { border-color: #fff; }
+.meta { margin: 14px 0 0; color: #aab6e8; font-size: 14px; }
+h2.big { margin: 0 0 16px; font: 800 28px/1.2 system-ui, sans-serif; }
+.inside { padding-top: 48px; }
+.feats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 0 0 24px; }
+.feat { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; }
+.feat b { display: block; margin-bottom: 4px; font-size: 17px; }
+.parts { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0 0 24px; }
+.parts li { display: flex; align-items: center; gap: 8px; background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px 5px 5px; font-weight: 600; font-size: 14px; }
+.parts li b { background: var(--c); color: #fff; border-radius: 999px; width: 24px; height: 24px; display: grid; place-items: center; font-size: 13px; }
+.peek { display: block; width: 100%; height: auto; border-radius: 14px; }
+.print { color: var(--ink2); font-size: 15px; margin: 14px 0 0; }
+.codehead { padding-top: 44px; }
+.codehead p { margin: 0 0 12px; color: var(--ink2); max-width: 46em; }
+.jump { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 6px; }
+.jump a { min-width: 40px; padding: 6px 10px; border-radius: 8px; background: var(--c); color: #fff; font-weight: 800; font-size: 14px; text-align: center; text-decoration: none; }
+main { padding-bottom: 32px; }
+section.ch { scroll-margin-top: 14px; background: #fff; border: 1px solid var(--line); border-left: 6px solid var(--c); border-radius: 12px; padding: 14px 16px; margin: 18px 0; }
+section.ch h2 { margin: 0 0 6px; font-size: 20px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+section.ch h2 b { background: var(--c); color: #fff; border-radius: 7px; min-width: 34px; text-align: center; padding: 2px 6px; font-size: 16px; }
+section.ch h2 .pg { margin-left: auto; padding: 5px 10px; border-radius: 999px; background: var(--paper); border: 1px solid var(--line); color: var(--ink2); font-size: 13px; font-weight: 700; white-space: nowrap; }
 .needs { margin: 0 0 10px; color: var(--ink2); font-size: 14px; }
 .ex { margin: 10px 0; border-radius: 10px; overflow: hidden; background: #1d1f27; }
 .exh { display: flex; justify-content: space-between; align-items: center; padding: 6px 10px 6px 14px; background: #16181f; color: #c9ccd6; font: 13px/1 ui-monospace, Consolas, monospace; }
-.exh button { font: 600 13px/1 system-ui, sans-serif; border: 0; border-radius: 6px; padding: 7px 12px; background: #ffb52e; color: #1b1036; cursor: pointer; }
+.exh button { font: 600 13px/1 system-ui, sans-serif; border: 0; border-radius: 6px; padding: 7px 12px; background: var(--gold); color: #1b1036; cursor: pointer; }
 pre { margin: 0; padding: 12px 14px; overflow-x: auto; color: #e6e8ee; font: 14px/1.5 ui-monospace, "Cascadia Mono", Consolas, monospace; tab-size: 4; }
 .k { color: #ff7085; } .ty { color: #42ffc2; } .fn { color: #57b3ff; } .st { color: #ffeca1; } .nu { color: #a1ffe0; } .cm { color: #8b93a8; font-style: italic; } .an { color: #ffb76b; } .nd { color: #f7a8ff; }
 .watch { margin: 8px 0 0; font-size: 14px; } .watch a { color: var(--c); font-weight: 600; }
+.csg { margin: 14px 0 6px; font: 800 12px/1 system-ui, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #b35000; }
+.cs { display: grid; grid-template-columns: minmax(0, 1fr) auto auto auto; gap: 10px; align-items: center; background: #1d1f27; border-radius: 8px; margin: 6px 0; padding: 4px 6px 4px 0; }
+.cs pre { padding: 8px 12px; white-space: pre; }
+.cs .note { color: #c9ccd6; font-size: 13px; } .cs .pg { color: #9cc2ff; font-size: 13px; font-weight: 700; white-space: nowrap; }
+.cs button { font: 600 13px/1 system-ui, sans-serif; border: 0; border-radius: 6px; padding: 7px 12px; background: var(--gold); color: #1b1036; cursor: pointer; }
+@media (max-width: 760px) { .cs { grid-template-columns: minmax(0, 1fr) auto; } .cs .note, .cs .pg { display: none; } }
+footer { background: var(--navy); color: #aab6e8; padding: 28px 0; font-size: 14px; }
+footer a { color: #fff; }
+@media (max-width: 760px) {
+  .hero .wrap { grid-template-columns: 1fr; gap: 30px; padding-top: 32px; padding-bottom: 44px; }
+  .cover { max-width: 230px; margin: 0 auto; }
+  h1 { font-size: 48px; }
+  .eyebrow { font-size: 12px; letter-spacing: .1em; }
+  .feats { grid-template-columns: 1fr; }
+  section.ch h2 .pg { margin-left: 0; }
+}
 </style></head><body>
-<header><div><h1>Godot 50 Basics: all the code</h1>
-<p>Copy-ready scripts for the free guide to <a href="https://www.youtube.com/watch?v=XxajELmE8Q8">&ldquo;Don&#x27;t Start Godot Until You Learn These 50 Basics&rdquo;</a>.
-Indented with tabs, like Godot. In Godot, attach a new script to the node named under Needs, select all and paste.</p></div></header>
-<main>
-<section id="ch25" style="--c:#13804a"><h2><b>25</b>velocity vs move_and_slide()</h2><p class="needs">Needs: a CharacterBody2D with this script and a CollisionShape2D child (give it a RectangleShape2D).</p><div class="ex"><div class="exh"><span>player.gd</span><button type="button" data-copy="c25_0">Copy</button></div><pre id="c25_0"><span class="k">extends</span> <span class="ty">CharacterBody2D</span>
+<header class="hero"><div class="wrap">
+<a href="https://github.com/morfidon/godot-50-basics/releases/latest/download/godot-50-basics-guidebook.pdf"><img class="cover" src="assets/cover.jpg" width="600" height="851" alt="The cover of the guide: Godot 50 Basics"></a>
+<div>
+<p class="eyebrow">Free pocket guide &middot; Game Dev for Noobs</p>
+<h1>Godot 50 Basics</h1>
+<p class="lead">Every basic from the film <a href="https://www.youtube.com/watch?v=XxajELmE8Q8">&ldquo;Don&#x27;t Start Godot Until You Learn These 50 Basics&rdquo;</a>
+on its own page: the idea, a picture from the film, a whole script you can run, and a QR code to that minute of the film.</p>
+<div class="cta">
+<a class="btn primary" href="https://github.com/morfidon/godot-50-basics/releases/latest/download/godot-50-basics-guidebook.pdf">&darr; Download the free PDF</a>
+<a class="btn ghost" href="https://www.youtube.com/watch?v=XxajELmE8Q8">Watch the film</a>
+<a class="btn ghost" href="#code">Copy the code</a>
+</div>
+<p class="meta">64 pages &middot; A5 &middot; 11 MB &middot; Godot 4.3 or newer</p>
+</div></div></header>
+<div class="wrap inside">
+<h2 class="big">What is inside</h2>
+<div class="feats">
+<div class="feat"><b>50 basics, one page each</b>From &ldquo;What is a game engine?&rdquo; to &ldquo;How it all fits together&rdquo;, in the order of the film.</div>
+<div class="feat"><b>Code that runs</b>Whole scripts, what to set up, and a check for when it works. The common mistake, too.</div>
+<div class="feat"><b>Made to keep</b>Before you start, a cheat sheet of the lines you will type most, and an index.</div>
+</div>
+<ul class="parts"><li style="--c:#1d63d6"><b>1</b>Godot and its bricks</li><li style="--c:#c0520c"><b>2</b>The editor and scripts</li><li style="--c:#13804a"><b>3</b>Moving the player</li><li style="--c:#7c3bc6"><b>4</b>Looks and the world</li><li style="--c:#c42f38"><b>5</b>Enemies</li><li style="--c:#5b7d12"><b>6</b>Game systems</li><li style="--c:#0a7889"><b>7</b>The whole game</li></ul>
+<img class="peek" src="assets/pages.jpg" width="1600" height="616" alt="Four pages of the guide: the map, a basic with code, a basic with a picture, the cheat sheet" loading="lazy">
+<p class="print">Print it on A4 as a booklet, on both sides, binding on the left, and fold it: you get an A5 book.</p>
+</div>
+<div class="wrap codehead" id="code">
+<h2 class="big">All the code, ready to copy</h2>
+<p>PDF viewers often drop the spaces at the start of code lines, and Godot needs them. Here every script uses tabs, like Godot.
+Attach a new script to the node named under Needs, select all, and paste.</p>
+<nav class="jump"><a href="#cheat-sheet" style="--c:#16213f" title="Cheat sheet">&#9733; Cheat sheet</a><a href="#ch01" style="--c:#1d63d6" title="What is a game engine?">1</a><a href="#ch09" style="--c:#c0520c" title="Properties vs methods">9</a><a href="#ch10" style="--c:#c0520c" title="What is a script?">10</a><a href="#ch11" style="--c:#c0520c" title="_process()">11</a><a href="#ch12" style="--c:#c0520c" title="delta">12</a><a href="#ch13" style="--c:#c0520c" title="_ready()">13</a><a href="#ch14" style="--c:#c0520c" title="get_node(), $ and @onready">14</a><a href="#ch15" style="--c:#c0520c" title="Reading errors">15</a><a href="#ch16" style="--c:#c0520c" title="@export">16</a><a href="#ch17" style="--c:#c0520c" title="Signals">17</a><a href="#ch21" style="--c:#13804a" title="Local vs global position">21</a><a href="#ch22" style="--c:#13804a" title="Velocity">22</a><a href="#ch23" style="--c:#13804a" title="normalized()">23</a><a href="#ch24" style="--c:#13804a" title="Input actions">24</a><a href="#ch25" style="--c:#13804a" title="velocity vs move_and_slide()">25</a><a href="#ch26" style="--c:#13804a" title="_physics_process()">26</a><a href="#ch31" style="--c:#c42f38" title="State">31</a><a href="#ch34" style="--c:#c42f38" title="RayCast2D">34</a><a href="#ch35" style="--c:#c42f38" title="Area2D">35</a><a href="#ch36" style="--c:#c42f38" title="Hitbox and hurtbox">36</a><a href="#ch37" style="--c:#5b7d12" title="Timer">37</a><a href="#ch39" style="--c:#5b7d12" title="PackedScene and instantiate()">39</a><a href="#ch40" style="--c:#5b7d12" title="Spawner">40</a><a href="#ch41" style="--c:#5b7d12" title="preload vs load">41</a><a href="#ch42" style="--c:#5b7d12" title="Groups">42</a><a href="#ch44" style="--c:#5b7d12" title="queue_free()">44</a><a href="#ch45" style="--c:#5b7d12" title="Custom signals">45</a><a href="#ch46" style="--c:#0a7889" title="HUD with CanvasLayer">46</a><a href="#ch47" style="--c:#0a7889" title="Sound with AudioStreamPlayer">47</a><a href="#ch48" style="--c:#0a7889" title="Changing scenes">48</a></nav>
+</div>
+<main class="wrap">
+<section id="cheat-sheet" class="ch" style="--c:#16213f"><h2><b>&#9733;</b><span>Cheat sheet: the lines you will type most</span></h2><p class="needs">One line at a time: each Copy button copies just the code.</p><div class="csg">When code runs</div><div class="cs"><pre id="cs_0"><span class="k">func</span> <span class="fn">_ready</span>():</pre><span class="note">once, when the node is ready</span><span class="pg">p. 19</span><button type="button" data-copy="cs_0">Copy</button></div><div class="cs"><pre id="cs_1"><span class="k">func</span> <span class="fn">_process</span>(delta):</pre><span class="note">every frame</span><span class="pg">p. 17</span><button type="button" data-copy="cs_1">Copy</button></div><div class="cs"><pre id="cs_2"><span class="k">func</span> <span class="fn">_physics_process</span>(delta):</pre><span class="note">every physics frame</span><span class="pg">p. 33</span><button type="button" data-copy="cs_2">Copy</button></div><div class="cs"><pre id="cs_3">position.x += speed * delta</pre><span class="note">the distance for this frame</span><span class="pg">p. 18</span><button type="button" data-copy="cs_3">Copy</button></div><div class="csg">Nodes and values</div><div class="cs"><pre id="cs_4"><span class="nd">$Sprite2D</span>.<span class="fn">hide</span>()</pre><span class="note">call a method of a child</span><span class="pg">p. 20</span><button type="button" data-copy="cs_4">Copy</button></div><div class="cs"><pre id="cs_5"><span class="an">@onready</span> <span class="k">var</span> sprite = <span class="nd">$Sprite2D</span></pre><span class="note">find the child once</span><span class="pg">p. 20</span><button type="button" data-copy="cs_5">Copy</button></div><div class="cs"><pre id="cs_6"><span class="an">@export</span> <span class="k">var</span> speed = <span class="nu">200</span></pre><span class="note">set it in the Inspector</span><span class="pg">p. 22</span><button type="button" data-copy="cs_6">Copy</button></div><div class="cs"><pre id="cs_7"><span class="fn">print</span>(speed)</pre><span class="note">show it in the Output panel</span><span class="pg">p. 22</span><button type="button" data-copy="cs_7">Copy</button></div><div class="csg">Keys</div><div class="cs"><pre id="cs_8"><span class="ty">Input</span>.<span class="fn">get_axis</span>(<span class="st">"ui_left"</span>, <span class="st">"ui_right"</span>)</pre><span class="note">-1 left, 1 right, 0 none</span><span class="pg">p. 32</span><button type="button" data-copy="cs_8">Copy</button></div><div class="cs"><pre id="cs_9"><span class="ty">Input</span>.<span class="fn">is_action_just_pressed</span>(<span class="st">"ui_accept"</span>)</pre><span class="note">true in the frame of the press</span><span class="pg">p. 54</span><button type="button" data-copy="cs_9">Copy</button></div><div class="csg">Moving</div><div class="cs"><pre id="cs_10">velocity.x = direction * <span class="ty">SPEED</span></pre><span class="note">where to go, per second</span><span class="pg">p. 32</span><button type="button" data-copy="cs_10">Copy</button></div><div class="cs"><pre id="cs_11">velocity = direction.<span class="fn">normalized</span>() * speed</pre><span class="note">same speed in every direction</span><span class="pg">p. 30</span><button type="button" data-copy="cs_11">Copy</button></div><div class="cs"><pre id="cs_12"><span class="fn">move_and_slide</span>()</pre><span class="note">move, collide, slide</span><span class="pg">p. 32</span><button type="button" data-copy="cs_12">Copy</button></div><div class="csg">Signals and waiting</div><div class="cs"><pre id="cs_13"><span class="k">signal</span> died</pre><span class="note">declare a signal</span><span class="pg">p. 23</span><button type="button" data-copy="cs_13">Copy</button></div><div class="cs"><pre id="cs_14">died.<span class="fn">emit</span>()</pre><span class="note">send it</span><span class="pg">p. 23</span><button type="button" data-copy="cs_14">Copy</button></div><div class="cs"><pre id="cs_15">enemy.died.<span class="fn">connect</span>(add_point)</pre><span class="note">run add_point when it dies</span><span class="pg">p. 55</span><button type="button" data-copy="cs_15">Copy</button></div><div class="cs"><pre id="cs_16"><span class="k">await</span> <span class="nd">$HitSound</span>.finished</pre><span class="note">wait for a signal</span><span class="pg">p. 58</span><button type="button" data-copy="cs_16">Copy</button></div><div class="csg">Scenes</div><div class="cs"><pre id="cs_17"><span class="k">preload</span>(<span class="st">"res://enemy.tscn"</span>)</pre><span class="note">load a scene before the game runs</span><span class="pg">p. 51</span><button type="button" data-copy="cs_17">Copy</button></div><div class="cs"><pre id="cs_18"><span class="k">var</span> enemy = enemy_scene.<span class="fn">instantiate</span>()</pre><span class="note">build a new copy</span><span class="pg">p. 49</span><button type="button" data-copy="cs_18">Copy</button></div><div class="cs"><pre id="cs_19"><span class="fn">add_child</span>(enemy)</pre><span class="note">put it in the scene tree</span><span class="pg">p. 49</span><button type="button" data-copy="cs_19">Copy</button></div><div class="cs"><pre id="cs_20"><span class="fn">queue_free</span>()</pre><span class="note">remove it at the end of the frame</span><span class="pg">p. 54</span><button type="button" data-copy="cs_20">Copy</button></div><div class="cs"><pre id="cs_21"><span class="fn">get_tree</span>().<span class="fn">get_nodes_in_group</span>(<span class="st">"enemies"</span>)</pre><span class="note">every node in a group</span><span class="pg">p. 52</span><button type="button" data-copy="cs_21">Copy</button></div><div class="cs"><pre id="cs_22"><span class="fn">get_tree</span>().<span class="fn">change_scene_to_file</span>(<span class="st">"res://game.tscn"</span>)</pre><span class="note"></span><span class="pg">p. 59</span><button type="button" data-copy="cs_22">Copy</button></div></section>
+<section id="ch01" class="ch" style="--c:#1d63d6"><h2><b>1</b><span>What is a game engine?</span><span class="pg">Page 6 in the guide</span></h2><p class="needs">Needs: a Node2D (a plain 2D node) with two bodies under it: a CharacterBody2D (moved by code) at (100, 100) with this script, and a StaticBody2D wall (stays put) at (300, 100). Give each a CollisionShape2D child; in the Inspector, the panel on the right, set its Shape to New RectangleShape2D, a box.</p><div class="ex"><div class="exh"><span>player.gd</span><button type="button" data-copy="c01_0">Copy</button></div><pre id="c01_0"><span class="k">extends</span> <span class="ty">CharacterBody2D</span>
+<span class="k">const</span> <span class="ty">SPEED</span> = <span class="nu">300.0</span>
+
+<span class="k">func</span> <span class="fn">_physics_process</span>(_delta: float) -&gt; void:
+	velocity.x = <span class="ty">Input</span>.<span class="fn">get_axis</span>(<span class="st">"ui_left"</span>, <span class="st">"ui_right"</span>) * <span class="ty">SPEED</span>
+	<span class="fn">move_and_slide</span>()</pre></div><p class="watch"><a href="https://youtu.be/XxajELmE8Q8?t=38">&#9654; Watch this part in the film</a></p></section><section id="ch09" class="ch" style="--c:#c0520c"><h2><b>9</b><span>Properties vs methods</span><span class="pg">Page 15 in the guide</span></h2><p class="needs">Needs: a CharacterBody2D (a body for characters you move with code) with this script and a Sprite2D child with a picture (set its Texture, for example to icon.svg).</p><div class="ex"><div class="exh"><span>player.gd</span><button type="button" data-copy="c09_0">Copy</button></div><pre id="c09_0"><span class="k">extends</span> <span class="ty">CharacterBody2D</span>
+
+<span class="k">func</span> <span class="fn">_ready</span>() -&gt; void:
+	<span class="fn">print</span>(visible)
+	<span class="fn">hide</span>()
+	<span class="fn">print</span>(visible)</pre></div><p class="watch"><a href="https://youtu.be/XxajELmE8Q8?t=522">&#9654; Watch this part in the film</a></p></section><section id="ch10" class="ch" style="--c:#c0520c"><h2><b>10</b><span>What is a script?</span><span class="pg">Page 16 in the guide</span></h2><p class="needs">Needs: a Sprite2D with this script and a picture (set its Texture to a coin, or to icon.svg).</p><div class="ex"><div class="exh"><span>coin.gd</span><button type="button" data-copy="c10_0">Copy</button></div><pre id="c10_0"><span class="k">extends</span> <span class="ty">Sprite2D</span>
+
+<span class="k">func</span> <span class="fn">_process</span>(delta):
+	rotation += <span class="ty">PI</span> * delta</pre></div><p class="watch"><a href="https://youtu.be/XxajELmE8Q8?t=626">&#9654; Watch this part in the film</a></p></section><section id="ch11" class="ch" style="--c:#c0520c"><h2><b>11</b><span>_process()</span><span class="pg">Page 17 in the guide</span></h2><p class="needs">Needs: a Sprite2D with this script and a picture (set its Texture, for example to icon.svg).</p><div class="ex"><div class="exh"><span>runner.gd</span><button type="button" data-copy="c11_0">Copy</button></div><pre id="c11_0"><span class="k">extends</span> <span class="ty">Sprite2D</span>
+
+<span class="k">func</span> <span class="fn">_process</span>(delta):
+	position.x += <span class="nu">5</span>   <span class="cm"># 5 px every frame</span></pre></div><p class="needs">Needs: a Node2D with this script and an arrow Sprite2D child that points right, and a sibling node named Player ($&quot;../Player&quot; means: up to the parent, then Player).</p><div class="ex"><div class="exh"><span>Turn an arrow toward the player every frame</span><button type="button" data-copy="c11_1">Copy</button></div><pre id="c11_1"><span class="k">extends</span> <span class="ty">Node2D</span>
+
+<span class="an">@onready</span> <span class="k">var</span> player = <span class="nd">$"../Player"</span>
+
+<span class="k">func</span> <span class="fn">_process</span>(delta):
+	<span class="fn">look_at</span>(player.global_position)</pre></div><p class="watch"><a href="https://youtu.be/XxajELmE8Q8?t=702">&#9654; Watch this part in the film</a></p></section><section id="ch12" class="ch" style="--c:#c0520c"><h2><b>12</b><span>delta</span><span class="pg">Page 18 in the guide</span></h2><p class="needs">Needs: a Sprite2D with this script and a picture (set its Texture, for example to icon.svg).</p><div class="ex"><div class="exh"><span>mover.gd</span><button type="button" data-copy="c12_0">Copy</button></div><pre id="c12_0"><span class="k">extends</span> <span class="ty">Sprite2D</span>
+
+<span class="k">var</span> speed = <span class="nu">100.0</span>   <span class="cm"># pixels per second</span>
+
+<span class="k">func</span> <span class="fn">_process</span>(delta):
+	position.x += speed * delta</pre></div><p class="watch"><a href="https://youtu.be/XxajELmE8Q8?t=773">&#9654; Watch this part in the film</a></p></section><section id="ch13" class="ch" style="--c:#c0520c"><h2><b>13</b><span>_ready()</span><span class="pg">Page 19 in the guide</span></h2><p class="needs">Needs: a Node2D (a plain 2D node) with this script and two children with their default names: a Camera2D (make_current() makes it the camera in use) and a Timer (it counts down time once start() runs); $Timer means the child named Timer.</p><div class="ex"><div class="exh"><span>player.gd</span><button type="button" data-copy="c13_0">Copy</button></div><pre id="c13_0"><span class="k">extends</span> <span class="ty">Node2D</span>
+
+<span class="k">func</span> <span class="fn">_ready</span>():
+	<span class="nd">$Camera2D</span>.<span class="fn">make_current</span>()
+	<span class="nd">$Timer</span>.<span class="fn">start</span>()
+	<span class="fn">print</span>(<span class="st">"ready"</span>)</pre></div><p class="watch"><a href="https://youtu.be/XxajELmE8Q8?t=862">&#9654; Watch this part in the film</a></p></section><section id="ch14" class="ch" style="--c:#c0520c"><h2><b>14</b><span>get_node(), $ and @onready</span><span class="pg">Page 20 in the guide</span></h2><p class="needs">Needs: a Node2D with this script and a Sprite2D child named Sprite2D, with a picture (set its Texture, for example to icon.svg).</p><div class="ex"><div class="exh"><span>player.gd</span><button type="button" data-copy="c14_0">Copy</button></div><pre id="c14_0"><span class="k">extends</span> <span class="ty">Node2D</span>
+
+<span class="an">@onready</span> <span class="k">var</span> sprite = <span class="nd">$Sprite2D</span>
+
+<span class="k">func</span> <span class="fn">_ready</span>():
+	sprite.<span class="fn">hide</span>()</pre></div><div class="ex"><div class="exh"><span>Reach a child with $</span><button type="button" data-copy="c14_1">Copy</button></div><pre id="c14_1"><span class="k">extends</span> <span class="ty">Node2D</span>
+
+<span class="k">func</span> <span class="fn">_ready</span>():
+	<span class="nd">$Sprite2D</span>.<span class="fn">hide</span>()
+	<span class="nd">$Sprite2D</span>.<span class="fn">show</span>()
+	<span class="nd">$Sprite2D</span>.<span class="fn">rotate</span>(<span class="nu">0.5</span>)</pre></div><p class="watch"><a href="https://youtu.be/XxajELmE8Q8?t=937">&#9654; Watch this part in the film</a></p></section><section id="ch15" class="ch" style="--c:#c0520c"><h2><b>15</b><span>Reading errors</span><span class="pg">Page 21 in the guide</span></h2><p class="needs">Needs: a Node2D named Main with this script, a Node2D child named Actors, and inside Actors a Sprite2D named Player with a picture.</p><div class="ex"><div class="exh"><span>main.gd</span><button type="button" data-copy="c15_0">Copy</button></div><pre id="c15_0"><span class="k">extends</span> <span class="ty">Node2D</span>
+
+
+<span class="k">func</span> <span class="fn">_ready</span>() -&gt; void:
+	<span class="nd">$Actors/Player</span>.position = <span class="ty">Vector2</span>(<span class="nu">40</span>, <span class="nu">96</span>)</pre></div><p class="watch"><a href="https://youtu.be/XxajELmE8Q8?t=1036">&#9654; Watch this part in the film</a></p></section><section id="ch16" class="ch" style="--c:#c0520c"><h2><b>16</b><span>@export</span><span class="pg">Page 22 in the guide</span></h2><p class="needs">Needs: a CharacterBody2D with this script; save the script so the Inspector shows the new fields.</p><div class="ex"><div class="exh"><span>player.gd</span><button type="button" data-copy="c16_0">Copy</button></div><pre id="c16_0"><span class="k">extends</span> <span class="ty">CharacterBody2D</span>
+
+<span class="an">@export</span> <span class="k">var</span> speed = <span class="nu">200</span>
+<span class="an">@export</span> <span class="k">var</span> damage = <span class="nu">10</span>
+<span class="an">@export</span> <span class="k">var</span> jump_force = <span class="nu">400</span>
+
+<span class="k">func</span> <span class="fn">_ready</span>():
+	<span class="fn">print</span>(speed)</pre></div><p class="watch"><a href="https://youtu.be/XxajELmE8Q8?t=1136">&#9654; Watch this part in the film</a></p></section><section id="ch17" class="ch" style="--c:#c0520c"><h2><b>17</b><span>Signals</span><span class="pg">Page 23 in the guide</span></h2><p class="needs">Needs: a CharacterBody2D (the enemy) with this script; save the script.</p><div class="ex"><div class="exh"><span>enemy.gd</span><button type="button" data-copy="c17_0">Copy</button></div><pre id="c17_0"><span class="k">extends</span> <span class="ty">CharacterBody2D</span>
+
+<span class="k">signal</span> died
+
+<span class="k">func</span> <span class="fn">die</span>():
+	died.<span class="fn">emit</span>()</pre></div><p class="watch"><a href="https://youtu.be/XxajELmE8Q8?t=1202">&#9654; Watch this part in the film</a></p></section><section id="ch21" class="ch" style="--c:#13804a"><h2><b>21</b><span>Local vs global position</span><span class="pg">Page 28 in the guide</span></h2><p class="needs">Needs: a Node2D named Player at position (500, 300) with this script, and a child Sprite2D named Sword at position (20, 0).</p><div class="ex"><div class="exh"><span>player.gd</span><button type="button" data-copy="c21_0">Copy</button></div><pre id="c21_0"><span class="k">extends</span> <span class="ty">Node2D</span>
+
+<span class="k">func</span> <span class="fn">_ready</span>() -&gt; void:
+	<span class="fn">print</span>(<span class="nd">$Sword</span>.position)         <span class="cm"># (20.0, 0.0)</span>
+	<span class="fn">print</span>(<span class="nd">$Sword</span>.global_position)  <span class="cm"># (520.0, 300.0)</span></pre></div><p class="watch"><a href="https://youtu.be/XxajELmE8Q8?t=1497">&#9654; Watch this part in the film</a></p></section><section id="ch22" class="ch" style="--c:#13804a"><h2><b>22</b><span>Velocity</span><span class="pg">Page 29 in the guide</span></h2><p class="needs">Needs: a CharacterBody2D at (300, 250) with this script and a CollisionShape2D child (give it a RectangleShape2D).</p><div class="ex"><div class="exh"><span>player.gd</span><button type="button" data-copy="c22_0">Copy</button></div><pre id="c22_0"><span class="k">extends</span> <span class="ty">CharacterBody2D</span>
+
+<span class="k">func</span> <span class="fn">_physics_process</span>(delta):
+	velocity = <span class="ty">Vector2</span>(<span class="nu">200</span>, <span class="nu">0</span>)
+	<span class="fn">move_and_slide</span>()</pre></div><div class="ex"><div class="exh"><span>Move left at the same speed</span><button type="button" data-copy="c22_1">Copy</button></div><pre id="c22_1"><span class="k">extends</span> <span class="ty">CharacterBody2D</span>
+
+<span class="k">func</span> <span class="fn">_physics_process</span>(delta):
+	velocity = <span class="ty">Vector2</span>(-<span class="nu">200</span>, <span class="nu">0</span>)
+	<span class="fn">move_and_slide</span>()</pre></div><p class="watch"><a href="https://youtu.be/XxajELmE8Q8?t=1566">&#9654; Watch this part in the film</a></p></section><section id="ch23" class="ch" style="--c:#13804a"><h2><b>23</b><span>normalized()</span><span class="pg">Page 30 in the guide</span></h2><p class="needs">Needs: a CharacterBody2D at (300, 250) with this script and a CollisionShape2D child (give it a RectangleShape2D).</p><div class="ex"><div class="exh"><span>player.gd</span><button type="button" data-copy="c23_0">Copy</button></div><pre id="c23_0"><span class="k">extends</span> <span class="ty">CharacterBody2D</span>
+
+<span class="k">var</span> speed := <span class="nu">200.0</span>
+
+<span class="k">func</span> <span class="fn">_physics_process</span>(delta):
+	<span class="k">var</span> direction := <span class="ty">Vector2</span>(<span class="nu">1</span>, -<span class="nu">1</span>)
+	velocity = direction.<span class="fn">normalized</span>() * speed
+	<span class="fn">move_and_slide</span>()</pre></div><p class="watch"><a href="https://youtu.be/XxajELmE8Q8?t=1627">&#9654; Watch this part in the film</a></p></section><section id="ch24" class="ch" style="--c:#13804a"><h2><b>24</b><span>Input actions</span><span class="pg">Page 31 in the guide</span></h2><p class="needs">Needs: in Project → Project Settings → Input Map, add four actions (type a name, click Add, then + to give it a key): move_left, move_right, move_up, move_down; and a Node2D at (300, 250) with this script and a Sprite2D child showing icon.svg.</p><div class="ex"><div class="exh"><span>player.gd</span><button type="button" data-copy="c24_0">Copy</button></div><pre id="c24_0"><span class="k">extends</span> <span class="ty">Node2D</span>
+
+<span class="k">var</span> speed := <span class="nu">200.0</span>
+
+<span class="k">func</span> <span class="fn">_process</span>(delta: float) -&gt; void:
+	<span class="k">var</span> direction = <span class="ty">Input</span>.<span class="fn">get_vector</span>(
+		<span class="st">"move_left"</span>, <span class="st">"move_right"</span>,
+		<span class="st">"move_up"</span>, <span class="st">"move_down"</span>)
+	position += direction * speed * delta</pre></div><div class="ex"><div class="exh"><span>Move left with one input action</span><button type="button" data-copy="c24_1">Copy</button></div><pre id="c24_1"><span class="k">extends</span> <span class="ty">Node2D</span>
+
+<span class="k">var</span> speed := <span class="nu">200.0</span>
+
+<span class="k">func</span> <span class="fn">_process</span>(delta: float) -&gt; void:
+	<span class="k">if</span> <span class="ty">Input</span>.<span class="fn">is_action_pressed</span>(<span class="st">"move_left"</span>):
+		position.x -= speed * delta</pre></div><p class="watch"><a href="https://youtu.be/XxajELmE8Q8?t=1700">&#9654; Watch this part in the film</a></p></section><section id="ch25" class="ch" style="--c:#13804a"><h2><b>25</b><span>velocity vs move_and_slide()</span><span class="pg">Page 32 in the guide</span></h2><p class="needs">Needs: a CharacterBody2D with this script and a CollisionShape2D child (give it a RectangleShape2D).</p><div class="ex"><div class="exh"><span>player.gd</span><button type="button" data-copy="c25_0">Copy</button></div><pre id="c25_0"><span class="k">extends</span> <span class="ty">CharacterBody2D</span>
 
 <span class="k">const</span> <span class="ty">SPEED</span> := <span class="nu">200.0</span>
 
@@ -35,8 +214,175 @@ Indented with tabs, like Godot. In Godot, attach a new script to the node named 
 
 <span class="k">func</span> <span class="fn">_physics_process</span>(_delta: float) -&gt; void:
 	velocity = <span class="ty">Vector2</span>(<span class="nu">200</span>, <span class="nu">0</span>)
-	<span class="fn">move_and_slide</span>()</pre></div><p class="watch"><a href="https://youtu.be/XxajELmE8Q8?t=1801">&#9654; Watch this part in the film</a></p></section>
+	<span class="fn">move_and_slide</span>()</pre></div><p class="watch"><a href="https://youtu.be/XxajELmE8Q8?t=1801">&#9654; Watch this part in the film</a></p></section><section id="ch26" class="ch" style="--c:#13804a"><h2><b>26</b><span>_physics_process()</span><span class="pg">Page 33 in the guide</span></h2><p class="needs">Needs: a Node2D with two children: the CharacterBody2D with this script at (100, 100) and a StaticBody2D floor at (300, 240), each with a CollisionShape2D holding a RectangleShape2D; set the Size of the floor shape to (600, 20).</p><div class="ex"><div class="exh"><span>player.gd</span><button type="button" data-copy="c26_0">Copy</button></div><pre id="c26_0"><span class="k">extends</span> <span class="ty">CharacterBody2D</span>
+
+<span class="k">var</span> gravity := <span class="nu">980.0</span>
+
+<span class="k">func</span> <span class="fn">_physics_process</span>(delta):
+	velocity.y += gravity * delta   <span class="cm"># apply gravity</span>
+	velocity.x = <span class="nu">200</span>
+	<span class="fn">move_and_slide</span>()   <span class="cm"># move + collide</span></pre></div><div class="ex"><div class="exh"><span>Move right and collide</span><button type="button" data-copy="c26_1">Copy</button></div><pre id="c26_1"><span class="k">extends</span> <span class="ty">CharacterBody2D</span>
+
+<span class="k">func</span> <span class="fn">_physics_process</span>(delta):
+	velocity.x = <span class="nu">200</span>
+	<span class="fn">move_and_slide</span>()   <span class="cm"># move + collide</span></pre></div><p class="watch"><a href="https://youtu.be/XxajELmE8Q8?t=1894">&#9654; Watch this part in the film</a></p></section><section id="ch31" class="ch" style="--c:#c42f38"><h2><b>31</b><span>State</span><span class="pg">Page 40 in the guide</span></h2><p class="needs">Needs: an enemy CharacterBody2D with this script; pick a State in the Inspector and run: the Output prints that state every physics frame.</p><div class="ex"><div class="exh"><span>Run the code of the current state</span><button type="button" data-copy="c31_1">Copy</button></div><pre id="c31_1"><span class="k">extends</span> <span class="ty">CharacterBody2D</span>
+
+enum <span class="ty">State</span> { <span class="ty">IDLE</span>, <span class="ty">CHASE</span>, <span class="ty">ATTACK</span>, <span class="ty">DEAD</span> }
+<span class="an">@export</span> <span class="k">var</span> state := <span class="ty">State</span>.<span class="ty">IDLE</span>
+
+<span class="k">func</span> <span class="fn">_physics_process</span>(delta):
+	<span class="k">match</span> state:
+		<span class="ty">State</span>.<span class="ty">IDLE</span>: <span class="fn">idle</span>()
+		<span class="ty">State</span>.<span class="ty">CHASE</span>: <span class="fn">chase</span>()
+		<span class="ty">State</span>.<span class="ty">ATTACK</span>: <span class="fn">attack</span>()
+		<span class="ty">State</span>.<span class="ty">DEAD</span>: <span class="k">pass</span>
+
+<span class="k">func</span> <span class="fn">idle</span>():
+	<span class="fn">print</span>(<span class="st">"idle"</span>)
+
+<span class="k">func</span> <span class="fn">chase</span>():
+	<span class="fn">print</span>(<span class="st">"chase"</span>)
+
+<span class="k">func</span> <span class="fn">attack</span>():
+	<span class="fn">print</span>(<span class="st">"attack"</span>)</pre></div><p class="watch"><a href="https://youtu.be/XxajELmE8Q8?t=2302">&#9654; Watch this part in the film</a></p></section><section id="ch34" class="ch" style="--c:#c42f38"><h2><b>34</b><span>RayCast2D</span><span class="pg">Page 43 in the guide</span></h2><p class="needs">Needs: an Enemy CharacterBody2D with this script and a RayCast2D child (Target Position: 300, 0), and a body named Player, with a shape, 200 pixels to its right.</p><div class="ex"><div class="exh"><span>enemy.gd</span><button type="button" data-copy="c34_0">Copy</button></div><pre id="c34_0"><span class="k">extends</span> <span class="ty">CharacterBody2D</span>
+
+<span class="k">func</span> <span class="fn">_physics_process</span>(_delta: float) -&gt; void:
+	<span class="k">if</span> <span class="nd">$RayCast2D</span>.<span class="fn">is_colliding</span>():
+		<span class="fn">print</span>(<span class="st">"I see: "</span>, <span class="nd">$RayCast2D</span>.<span class="fn">get_collider</span>().name)</pre></div><p class="watch"><a href="https://youtu.be/XxajELmE8Q8?t=2546">&#9654; Watch this part in the film</a></p></section><section id="ch35" class="ch" style="--c:#c42f38"><h2><b>35</b><span>Area2D</span><span class="pg">Page 44 in the guide</span></h2><p class="needs">Needs: an Enemy CharacterBody2D with this script, an Area2D child with a big CircleShape2D, and your player of basic 25 (named Player) outside the circle. In the Signals tab (Node tab in 4.3 to 4.5), double-click each area signal and connect it to Enemy.</p><div class="ex"><div class="exh"><span>enemy.gd</span><button type="button" data-copy="c35_0">Copy</button></div><pre id="c35_0"><span class="k">extends</span> <span class="ty">CharacterBody2D</span>
+enum { <span class="ty">IDLE</span>, <span class="ty">CHASE</span> }  <span class="cm"># no name, so you can write CHASE</span>
+<span class="k">var</span> state = <span class="ty">IDLE</span>
+<span class="k">func</span> <span class="fn">_on_area_2d_body_entered</span>(body):
+	state = <span class="ty">CHASE</span>
+	<span class="fn">print</span>(body.name, <span class="st">" entered: CHASE"</span>)
+<span class="k">func</span> <span class="fn">_on_area_2d_body_exited</span>(body):
+	state = <span class="ty">IDLE</span>
+	<span class="fn">print</span>(body.name, <span class="st">" left: IDLE"</span>)</pre></div><p class="watch"><a href="https://youtu.be/XxajELmE8Q8?t=2643">&#9654; Watch this part in the film</a></p></section><section id="ch36" class="ch" style="--c:#c42f38"><h2><b>36</b><span>Hitbox and hurtbox</span><span class="pg">Page 45 in the guide</span></h2><p class="needs">Needs: a Sword Node2D with this script and a Hitbox Area2D child with a shape, its area_entered signal connected here; an enemy Hurtbox Area2D with a shape and a script with func take_damage(amount): print(amount).</p><div class="ex"><div class="exh"><span>sword.gd</span><button type="button" data-copy="c36_0">Copy</button></div><pre id="c36_0"><span class="k">extends</span> <span class="ty">Node2D</span>
+
+<span class="k">func</span> <span class="fn">_on_hitbox_area_entered</span>(hurtbox):
+	hurtbox.<span class="fn">take_damage</span>(<span class="nu">10</span>)</pre></div><p class="needs">Needs: the Hurtbox Area2D of the enemy, with a CollisionShape2D.</p><div class="ex"><div class="exh"><span>Attach to the Hurtbox: print the damage</span><button type="button" data-copy="c36_1">Copy</button></div><pre id="c36_1"><span class="k">extends</span> <span class="ty">Area2D</span>
+
+<span class="k">func</span> <span class="fn">take_damage</span>(amount: int) -&gt; void:
+	<span class="fn">print</span>(amount)</pre></div><p class="watch"><a href="https://youtu.be/XxajELmE8Q8?t=2725">&#9654; Watch this part in the film</a></p></section><section id="ch37" class="ch" style="--c:#5b7d12"><h2><b>37</b><span>Timer</span><span class="pg">Page 47 in the guide</span></h2><p class="needs">Needs: an enemy CharacterBody2D with this script and a Timer child (Wait Time 2, One Shot on), its timeout signal connected to the script.</p><div class="ex"><div class="exh"><span>enemy.gd</span><button type="button" data-copy="c37_0">Copy</button></div><pre id="c37_0"><span class="k">extends</span> <span class="ty">CharacterBody2D</span>
+<span class="k">var</span> can_attack = <span class="k">true</span>
+<span class="k">func</span> <span class="fn">_physics_process</span>(_delta: float) -&gt; void:
+	<span class="k">if</span> can_attack: <span class="fn">attack</span>()
+<span class="k">func</span> <span class="fn">attack</span>():
+	can_attack = <span class="k">false</span>
+	<span class="fn">print</span>(<span class="st">"Attack!"</span>)
+	<span class="nd">$Timer</span>.<span class="fn">start</span>()
+<span class="k">func</span> <span class="fn">_on_timer_timeout</span>():
+	can_attack = <span class="k">true</span></pre></div><p class="watch"><a href="https://youtu.be/XxajELmE8Q8?t=2807">&#9654; Watch this part in the film</a></p></section><section id="ch39" class="ch" style="--c:#5b7d12"><h2><b>39</b><span>PackedScene and instantiate()</span><span class="pg">Page 49 in the guide</span></h2><p class="needs">Needs: a main scene (Node2D) with this script, and an enemy scene saved as enemy.tscn, for example a Sprite2D showing icon.svg.</p><div class="ex"><div class="exh"><span>main.gd</span><button type="button" data-copy="c39_0">Copy</button></div><pre id="c39_0"><span class="k">extends</span> <span class="ty">Node2D</span>
+<span class="an">@export</span> <span class="k">var</span> enemy_scene: <span class="ty">PackedScene</span>
+
+<span class="k">func</span> <span class="fn">_ready</span>():
+	<span class="fn">spawn</span>()
+
+<span class="k">func</span> <span class="fn">spawn</span>():
+	<span class="k">var</span> enemy = enemy_scene.<span class="fn">instantiate</span>()
+	<span class="fn">add_child</span>(enemy)</pre></div><p class="watch"><a href="https://youtu.be/XxajELmE8Q8?t=2958">&#9654; Watch this part in the film</a></p></section><section id="ch40" class="ch" style="--c:#5b7d12"><h2><b>40</b><span>Spawner</span><span class="pg">Page 50 in the guide</span></h2><p class="needs">Needs: a Spawner Node2D with this script and a Timer child (Wait Time 3, Autostart on), its timeout signal connected to the script.</p><div class="ex"><div class="exh"><span>spawner.gd</span><button type="button" data-copy="c40_0">Copy</button></div><pre id="c40_0"><span class="k">extends</span> <span class="ty">Node2D</span>
+
+<span class="an">@export</span> <span class="k">var</span> enemy_scene: <span class="ty">PackedScene</span>
+<span class="k">func</span> <span class="fn">_on_timer_timeout</span>():
+	<span class="k">var</span> enemy = enemy_scene.<span class="fn">instantiate</span>()
+	<span class="fn">add_child</span>(enemy)</pre></div><p class="watch"><a href="https://youtu.be/XxajELmE8Q8?t=3058">&#9654; Watch this part in the film</a></p></section><section id="ch41" class="ch" style="--c:#5b7d12"><h2><b>41</b><span>preload vs load</span><span class="pg">Page 51 in the guide</span></h2><p class="needs">Needs: a Node2D scene with this script, and enemy.tscn and boss.tscn saved in the project folder (res://).</p><div class="ex"><div class="exh"><span>spawner.gd</span><button type="button" data-copy="c41_0">Copy</button></div><pre id="c41_0"><span class="k">extends</span> <span class="ty">Node2D</span>
+<span class="k">var</span> enemy_scene = <span class="k">preload</span>(<span class="st">"res://enemy.tscn"</span>)
+
+<span class="k">func</span> <span class="fn">_ready</span>():
+	<span class="fn">add_child</span>(enemy_scene.<span class="fn">instantiate</span>())
+	<span class="fn">_on_boss_door_opened</span>()
+
+<span class="k">func</span> <span class="fn">_on_boss_door_opened</span>():
+	<span class="k">var</span> boss_scene = <span class="k">load</span>(<span class="st">"res://boss.tscn"</span>)
+	<span class="fn">add_child</span>(boss_scene.<span class="fn">instantiate</span>())</pre></div><p class="needs">Needs: a Node2D with this script, and a scene saved as level_1.tscn in a folder named levels.</p><div class="ex"><div class="exh"><span>Load a level from a path built while the game runs</span><button type="button" data-copy="c41_1">Copy</button></div><pre id="c41_1"><span class="k">extends</span> <span class="ty">Node2D</span>
+
+<span class="k">var</span> level = <span class="nu">1</span>
+
+<span class="k">func</span> <span class="fn">_ready</span>():
+	<span class="k">var</span> path = <span class="st">"res://levels/level_%d.tscn"</span> % level
+	<span class="k">var</span> level_scene = <span class="k">load</span>(path)
+	<span class="fn">add_child</span>(level_scene.<span class="fn">instantiate</span>())</pre></div><p class="watch"><a href="https://youtu.be/XxajELmE8Q8?t=3133">&#9654; Watch this part in the film</a></p></section><section id="ch42" class="ch" style="--c:#5b7d12"><h2><b>42</b><span>Groups</span><span class="pg">Page 52 in the guide</span></h2><p class="needs">Needs: a Level Node2D with this script (get_tree() is the scene tree of the running game); enemy nodes in the group enemies (Groups tab next to the Inspector; Node tab in 4.3 to 4.5), each with func alert(): print(&quot;alert&quot;) in its script.</p><div class="ex"><div class="exh"><span>level.gd</span><button type="button" data-copy="c42_0">Copy</button></div><pre id="c42_0"><span class="k">extends</span> <span class="ty">Node2D</span>
+
+<span class="k">func</span> <span class="fn">_ready</span>() -&gt; void:
+	<span class="cm"># find them</span>
+	<span class="k">var</span> enemies = <span class="fn">get_tree</span>().<span class="fn">get_nodes_in_group</span>(<span class="st">"enemies"</span>)
+	<span class="fn">print</span>(enemies.<span class="fn">size</span>())
+
+	<span class="cm"># send something to all of them</span>
+	<span class="fn">get_tree</span>().<span class="fn">call_group</span>(<span class="st">"enemies"</span>, <span class="st">"alert"</span>)</pre></div><p class="needs">Needs: each enemy node in the group enemies.</p><div class="ex"><div class="exh"><span>Attach to each enemy in the group</span><button type="button" data-copy="c42_1">Copy</button></div><pre id="c42_1"><span class="k">extends</span> <span class="ty">Node2D</span>
+
+<span class="k">func</span> <span class="fn">alert</span>():
+	<span class="fn">print</span>(<span class="st">"alert"</span>)</pre></div><p class="watch"><a href="https://youtu.be/XxajELmE8Q8?t=3221">&#9654; Watch this part in the film</a></p></section><section id="ch44" class="ch" style="--c:#5b7d12"><h2><b>44</b><span>queue_free()</span><span class="pg">Page 54 in the guide</span></h2><p class="needs">Needs: an enemy CharacterBody2D at (200, 150) with this script and a Sprite2D child showing icon.svg. is_action_just_pressed() is true only in the frame you press the key, so one press of Space (ui_accept) is one hit.</p><div class="ex"><div class="exh"><span>enemy.gd</span><button type="button" data-copy="c44_0">Copy</button></div><pre id="c44_0"><span class="k">extends</span> <span class="ty">CharacterBody2D</span>
+<span class="k">var</span> hp = <span class="nu">30</span>
+<span class="k">func</span> <span class="fn">_process</span>(_delta: float) -&gt; void:
+	<span class="k">if</span> <span class="ty">Input</span>.<span class="fn">is_action_just_pressed</span>(<span class="st">"ui_accept"</span>):
+		<span class="fn">take_damage</span>(<span class="nu">10</span>)
+<span class="k">func</span> <span class="fn">take_damage</span>(amount: int):
+	hp -= amount
+	<span class="k">if</span> hp &lt;= <span class="nu">0</span>:
+		<span class="fn">queue_free</span>()</pre></div><p class="watch"><a href="https://youtu.be/XxajELmE8Q8?t=3401">&#9654; Watch this part in the film</a></p></section><section id="ch45" class="ch" style="--c:#5b7d12"><h2><b>45</b><span>Custom signals</span><span class="pg">Page 55 in the guide</span></h2><p class="needs">Needs: an enemy Area2D with this script and a CollisionShape2D, saved as enemy.tscn; your spawner (basic 40) gets func add_point(): print(&quot;point&quot;) and runs enemy.died.connect(add_point) before add_child(enemy).</p><div class="ex"><div class="exh"><span>enemy.gd</span><button type="button" data-copy="c45_0">Copy</button></div><pre id="c45_0"><span class="k">extends</span> <span class="ty">Area2D</span>
+
+<span class="k">signal</span> died
+<span class="k">var</span> health := <span class="nu">3</span>
+<span class="k">func</span> <span class="fn">take_damage</span>(amount: int) -&gt; void:
+	health -= amount
+	<span class="k">if</span> health &lt;= <span class="nu">0</span>:
+		died.<span class="fn">emit</span>()
+		<span class="fn">queue_free</span>()</pre></div><p class="needs">Needs: a Node2D with this script and a Label child named Score; drag enemy.tscn into Enemy Scene in the Inspector.</p><div class="ex"><div class="exh"><span>Spawn an enemy, connect died and add a point</span><button type="button" data-copy="c45_1">Copy</button></div><pre id="c45_1"><span class="k">extends</span> <span class="ty">Node2D</span>
+
+<span class="an">@export</span> <span class="k">var</span> enemy_scene: <span class="ty">PackedScene</span>
+<span class="k">var</span> score := <span class="nu">0</span>
+
+<span class="k">func</span> <span class="fn">_ready</span>() -&gt; void:
+	<span class="fn">spawn_enemy</span>()
+
+<span class="k">func</span> <span class="fn">spawn_enemy</span>() -&gt; void:
+	<span class="k">var</span> enemy = enemy_scene.<span class="fn">instantiate</span>()
+	enemy.died.<span class="fn">connect</span>(add_point)
+	<span class="fn">add_child</span>(enemy)
+
+<span class="k">func</span> <span class="fn">add_point</span>() -&gt; void:
+	score += <span class="nu">1</span>
+	<span class="nd">$Score</span>.text = <span class="st">"Score: %d"</span> % score</pre></div><p class="watch"><a href="https://youtu.be/XxajELmE8Q8?t=3475">&#9654; Watch this part in the film</a></p></section><section id="ch46" class="ch" style="--c:#0a7889"><h2><b>46</b><span>HUD with CanvasLayer</span><span class="pg">Page 57 in the guide</span></h2><p class="needs">Needs: your level (a Node2D) with this script, your player with its Camera2D, and a CanvasLayer child holding a Label and a ProgressBar (in the 2D view, drag the bar below the label; both stay children of the CanvasLayer).</p><div class="ex"><div class="exh"><span>game.gd</span><button type="button" data-copy="c46_0">Copy</button></div><pre id="c46_0"><span class="k">extends</span> <span class="ty">Node2D</span>
+
+<span class="k">var</span> score = <span class="nu">12</span>
+<span class="k">var</span> health = <span class="nu">70</span>
+<span class="an">@onready</span> <span class="k">var</span> label = <span class="nd">$CanvasLayer/Label</span>
+<span class="an">@onready</span> <span class="k">var</span> bar = <span class="nd">$CanvasLayer/ProgressBar</span>
+
+<span class="k">func</span> <span class="fn">_ready</span>():
+	label.text = <span class="fn">str</span>(<span class="st">"SCORE "</span>, score)
+	bar.value = health</pre></div><p class="watch"><a href="https://youtu.be/XxajELmE8Q8?t=3537">&#9654; Watch this part in the film</a></p></section><section id="ch47" class="ch" style="--c:#0a7889"><h2><b>47</b><span>Sound with AudioStreamPlayer</span><span class="pg">Page 58 in the guide</span></h2><p class="needs">Needs: a Node2D (the enemy) with this script, a Sprite2D child showing icon.svg, and an AudioStreamPlayer child named HitSound with a short, non-looping sound in its Stream.</p><div class="ex"><div class="exh"><span>enemy.gd</span><button type="button" data-copy="c47_0">Copy</button></div><pre id="c47_0"><span class="k">extends</span> <span class="ty">Node2D</span>
+
+<span class="k">func</span> <span class="fn">_ready</span>():
+	<span class="fn">die</span>()
+
+<span class="k">func</span> <span class="fn">die</span>():
+	<span class="nd">$HitSound</span>.<span class="fn">play</span>()
+	<span class="k">await</span> <span class="nd">$HitSound</span>.finished
+	<span class="fn">queue_free</span>()</pre></div><p class="needs">Needs: a Node2D with this script and an AudioStreamPlayer child with a short sound in its Stream.</p><div class="ex"><div class="exh"><span>Play a sound when the hit happens</span><button type="button" data-copy="c47_1">Copy</button></div><pre id="c47_1"><span class="k">extends</span> <span class="ty">Node2D</span>
+
+<span class="k">func</span> <span class="fn">_ready</span>():
+	<span class="fn">hit</span>()
+
+<span class="k">func</span> <span class="fn">hit</span>():
+	<span class="cm"># when the hit happens:</span>
+	<span class="nd">$AudioStreamPlayer</span>.<span class="fn">play</span>()</pre></div><p class="watch"><a href="https://youtu.be/XxajELmE8Q8?t=3632">&#9654; Watch this part in the film</a></p></section><section id="ch48" class="ch" style="--c:#0a7889"><h2><b>48</b><span>Changing scenes</span><span class="pg">Page 59 in the guide</span></h2><p class="needs">Needs: a Node2D scene saved as game.tscn with this script, and a second scene saved as game_over.tscn with a Label saying Game Over. _on_restart_pressed() runs only once you add a Button and connect its pressed signal, so this test skips it.</p><div class="ex"><div class="exh"><span>game.gd</span><button type="button" data-copy="c48_0">Copy</button></div><pre id="c48_0"><span class="k">extends</span> <span class="ty">Node2D</span>
+
+<span class="k">func</span> <span class="fn">_on_player_died</span>() -&gt; void:
+	<span class="fn">get_tree</span>().<span class="fn">change_scene_to_file</span>(<span class="st">"res://game_over.tscn"</span>)
+
+<span class="k">func</span> <span class="fn">_on_restart_pressed</span>() -&gt; void:
+	<span class="fn">get_tree</span>().<span class="fn">reload_current_scene</span>()
+
+<span class="k">func</span> <span class="fn">_process</span>(_delta):
+	<span class="k">if</span> <span class="ty">Input</span>.<span class="fn">is_action_just_pressed</span>(<span class="st">"ui_accept"</span>):
+		<span class="fn">_on_player_died</span>()</pre></div><p class="needs">Needs: a Control scene saved as game_over.tscn with a Button whose pressed signal is connected to _on_try_again_pressed(), and your game saved as game.tscn.</p><div class="ex"><div class="exh"><span>Try again: go back to the game scene</span><button type="button" data-copy="c48_1">Copy</button></div><pre id="c48_1"><span class="k">extends</span> <span class="ty">Control</span>
+
+<span class="k">func</span> <span class="fn">_on_try_again_pressed</span>() -&gt; void:
+	<span class="fn">get_tree</span>().<span class="fn">change_scene_to_file</span>(<span class="st">"res://game.tscn"</span>)</pre></div><p class="watch"><a href="https://youtu.be/XxajELmE8Q8?t=3722">&#9654; Watch this part in the film</a></p></section>
 </main>
+<footer><div class="wrap">Made by <a href="https://www.youtube.com/@gamedevfornoobs">Game Dev for Noobs</a> on YouTube &middot;
+<a href="https://www.youtube.com/watch?v=XxajELmE8Q8">the film</a> &middot; <a href="https://github.com/morfidon/godot-50-basics">this page on GitHub</a></div></footer>
 <script>
 document.addEventListener('click', async (e) => {
   const b = e.target.closest('button[data-copy]'); if (!b) return;
