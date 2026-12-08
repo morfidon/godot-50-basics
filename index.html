@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Godot 50 Basics: all the code</title>
+<style>
+:root { --ink: #16213f; --ink2: #4a5578; --paper: #f6f7fb; --line: #e0e5f1; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.5 system-ui, "Segoe UI", sans-serif; }
+header { background: #0b1230; color: #fff; padding: 28px 16px; }
+header div, main { max-width: 860px; margin: 0 auto; }
+header h1 { margin: 0 0 6px; font-size: 28px; } header p { margin: 0; color: #cdd7ff; } header a { color: #ffd25e; }
+main { padding: 8px 16px 48px; }
+section { background: #fff; border: 1px solid var(--line); border-left: 6px solid var(--c); border-radius: 12px; padding: 14px 16px; margin: 18px 0; }
+h2 { margin: 0 0 6px; font-size: 20px; display: flex; gap: 10px; align-items: center; }
+h2 b { background: var(--c); color: #fff; border-radius: 7px; min-width: 34px; text-align: center; padding: 2px 6px; font-size: 16px; }
+.needs { margin: 0 0 10px; color: var(--ink2); font-size: 14px; }
+.ex { margin: 10px 0; border-radius: 10px; overflow: hidden; background: #1d1f27; }
+.exh { display: flex; justify-content: space-between; align-items: center; padding: 6px 10px 6px 14px; background: #16181f; color: #c9ccd6; font: 13px/1 ui-monospace, Consolas, monospace; }
+.exh button { font: 600 13px/1 system-ui, sans-serif; border: 0; border-radius: 6px; padding: 7px 12px; background: #ffb52e; color: #1b1036; cursor: pointer; }
+pre { margin: 0; padding: 12px 14px; overflow-x: auto; color: #e6e8ee; font: 14px/1.5 ui-monospace, "Cascadia Mono", Consolas, monospace; tab-size: 4; }
+.k { color: #ff7085; } .ty { color: #42ffc2; } .fn { color: #57b3ff; } .st { color: #ffeca1; } .nu { color: #a1ffe0; } .cm { color: #8b93a8; font-style: italic; } .an { color: #ffb76b; } .nd { color: #f7a8ff; }
+.watch { margin: 8px 0 0; font-size: 14px; } .watch a { color: var(--c); font-weight: 600; }
+</style></head><body>
+<header><div><h1>Godot 50 Basics: all the code</h1>
+<p>Copy-ready scripts for the free guide to <a href="https://www.youtube.com/watch?v=XxajELmE8Q8">&ldquo;Don&#x27;t Start Godot Until You Learn These 50 Basics&rdquo;</a>.
+Indented with tabs, like Godot. In Godot, attach a new script to the node named under Needs, select all and paste.</p></div></header>
+<main>
+<section id="ch25" style="--c:#13804a"><h2><b>25</b>velocity vs move_and_slide()</h2><p class="needs">Needs: a CharacterBody2D with this script and a CollisionShape2D child (give it a RectangleShape2D).</p><div class="ex"><div class="exh"><span>player.gd</span><button type="button" data-copy="c25_0">Copy</button></div><pre id="c25_0"><span class="k">extends</span> <span class="ty">CharacterBody2D</span>
+
+<span class="k">const</span> <span class="ty">SPEED</span> := <span class="nu">200.0</span>
+
+<span class="k">func</span> <span class="fn">_physics_process</span>(_delta: float) -&gt; void:
+	<span class="k">var</span> direction := <span class="ty">Input</span>.<span class="fn">get_axis</span>(<span class="st">"ui_left"</span>, <span class="st">"ui_right"</span>)
+	velocity.x = direction * <span class="ty">SPEED</span>
+	<span class="fn">move_and_slide</span>()</pre></div><div class="ex"><div class="exh"><span>Move right automatically</span><button type="button" data-copy="c25_1">Copy</button></div><pre id="c25_1"><span class="k">extends</span> <span class="ty">CharacterBody2D</span>
+
+<span class="k">func</span> <span class="fn">_physics_process</span>(_delta: float) -&gt; void:
+	velocity = <span class="ty">Vector2</span>(<span class="nu">200</span>, <span class="nu">0</span>)
+	<span class="fn">move_and_slide</span>()</pre></div><p class="watch"><a href="https://youtu.be/XxajELmE8Q8?t=1801">&#9654; Watch this part in the film</a></p></section>
+</main>
+<script>
+document.addEventListener('click', async (e) => {
+  const b = e.target.closest('button[data-copy]'); if (!b) return;
+  const text = document.getElementById(b.dataset.copy).innerText;
+  try { await navigator.clipboard.writeText(text); }
+  catch (err) { const t = document.createElement('textarea'); t.value = text; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); }
+  b.textContent = 'Copied'; setTimeout(() => { b.textContent = 'Copy'; }, 1500);
+});
+</script>
+</body></html>
