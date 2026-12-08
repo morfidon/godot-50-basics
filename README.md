@@ -7,7 +7,7 @@
 <p align="center"><b>The free pocket guide to the Game Dev for Noobs film<br>
 <a href="https://www.youtube.com/watch?v=XxajELmE8Q8">“Don't Start Godot Until You Learn These 50 Basics”</a></b></p>
 
-<p align="center">Every basic from the film on its own page: the idea, a picture from the film, a whole script you can run,
+<p align="center">Every basic from the film on its own page: the idea, a picture from the film, a whole script to try,
 and a QR code to that minute of the film.</p>
 
 <p align="center">
@@ -32,7 +32,7 @@ and a QR code to that minute of the film.</p>
 6. Game systems (basics 37–45)
 7. The whole game (basics 46–50)
 
-- **On every page:** the idea in one sentence, the points to remember, a picture from the film, a whole script that runs
+- **On every page:** the idea in one sentence, the points to remember, a picture from the film, a whole script
   (or a task to try in the editor), what to set up, how to check that it works, the common mistake, and a link and QR code
   to that part of the film.
 - **Also:** Before you start (get Godot 4.3 or newer, run and stop, where to look), a cheat sheet of the lines you will
